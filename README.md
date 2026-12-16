@@ -95,13 +95,13 @@ docker run -d --init --name=uhf --restart unless-stopped \
 -v /mnt/mydisk/recordings:/recordings \
 -v /mnt/mydisk/uhf-db:/var/lib/uhf-server \
 -p 8000:8000 \
-swapplications/uhf-server:2.2.1 \
+swapplications/uhf-server:2.3.0 \
 uhf-server --port 8000 --recordings-dir /recordings --enable-commercial-detection
 ```
 
 Replace `/mnt/mydisk/recordings` and `/mnt/mydisk/uhf-db` with valid paths on your system, and
 append any of the [server arguments](#server-arguments), for example `--password mysecretpassword`
-or `--single-file-recordings`. Version tags are published for every release, and `latest` points at the newest one (2.2.1 onwards).
+or `--single-file-recordings`. Version tags are published for every release, and `latest` points at the newest one (2.3.0 onwards).
 
 ## Running without Docker
 
