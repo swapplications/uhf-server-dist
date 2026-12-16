@@ -1,5 +1,30 @@
 # UHF Server - Changelog
 
+## 2.3.0
+
+### New: recordings that keep trying
+
+- The limit of ten restarts is gone. If a stream drops, the server now keeps trying until the programme ends, waiting up to a minute between attempts. The wait resets as soon as the stream is back.
+- Frozen streams are noticed sooner: after 30 seconds without new video, instead of 75.
+- Recordings with interruptions are kept as completed, with whatever was captured. Before, a recording that ran out of restarts was marked as failed even if most of the programme was there.
+- If the disk fills up while recording, the part already recorded is kept and stays playable.
+- Quitting the server during a recording now closes it cleanly, and it continues in the same recording if the server is back before the programme ends.
+
+### New: more formats
+
+- The macOS app can now record DASH (.mpd) streams. The ffmpeg included in earlier versions couldn't read them. On Linux this depends on the ffmpeg you have installed; the one in Ubuntu 25.04 works.
+- AV1 channels delivered over HLS are now saved in a format that can hold them. Before, the recording finished but its video couldn't be played.
+
+### Fixes
+
+- Live channels are now opened only once. The server used to open the stream first to analyse it and then again to record it, which could use up the only connection a playlist allows. Recordings also start sooner.
+- Catch-up and other sources shorter than the scheduled time are no longer recorded over and over until the time runs out. You get one copy.
+- Watching a recording in progress: an interruption no longer makes the recording look finished to the player, and opening a recording that has only just started waits for the first playable video.
+- With "Save each recording as a single file" on, a recording you are watching as it ends keeps playing while its files are merged.
+- Downloads of recordings that were interrupted keep a continuous timeline. If part of a recording is missing from the disk, the download now reports an error instead of skipping that part without warning.
+- Better compatibility with players and cast devices that request recordings in small pieces or check a file before playing it.
+- Linux install script: it now warns if the installed ffmpeg can't read MPEG-TS, HLS or DASH streams, and no longer reports some custom ffmpeg builds as unsupported.
+
 ## 2.2.1
 
 ### Fixes
